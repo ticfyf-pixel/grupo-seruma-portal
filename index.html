@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grupo Empresarial SERUMA | Su aliado estratégico</title>
+  <meta name="description" content="Un grupo, dos empresas. SERUMA para conserjería, portería, aseo y medios tecnológicos. REDSEG para vigilancia privada.">
+  <meta name="theme-color" content="#141C2E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141C2E'/%3E%3Cpath fill='%23183C84' d='M6 24V14h6v10zm8 0V8h7v16zm9 0V12h5v12z'/%3E%3Crect fill='%23CDB873' x='7.2' y='16' width='1.4' height='1.6'/%3E%3Crect fill='%23CDB873' x='10' y='16' width='1.4' height='1.6'/%3E%3Crect fill='%23CDB873' x='15' y='11' width='1.5' height='1.8'/%3E%3Crect fill='%23CDB873' x='18.2' y='11' width='1.5' height='1.8'/%3E%3C/svg%3E">
+  <!-- DEPLOY STEP: replace og:url and og:image with the live absolute URL before zipping. -->
+  <meta property="og:title" content="Grupo Empresarial SERUMA">
+  <meta property="og:description" content="Su aliado estratégico. Un grupo, dos empresas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grupoempresarialseruma.com/">
+  <link rel="canonical" href="https://grupoempresarialseruma.com/">
+  <meta property="og:image" content="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&family=Geist+Mono:wght@500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #141C2E;
+      --panel: #1C2740;
+      --panel-2: #243352;
+      --accent: #CDB873;
+      --accent-hover: #E0CC8C;
+      --accent-muted: rgba(205, 184, 115, .35);
+      --azul: #183C84;
+      --azul-deep: #102656;
+      --text: #F4F1EA;
+      --muted: #C5CBD6;
+      --line: rgba(244, 241, 234, .14);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --ease-soft: cubic-bezier(.4, 0, .2, 1);
+      --tshadow: 0 1px 2px rgba(8, 12, 24, .95), 0 8px 28px rgba(8, 12, 24, .55);
+      --header: 84px;
+      --p: 0;
+      --hold: 0;
+    }
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    html, body { overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--text);
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -120px;
+      background: var(--accent);
+      color: #181818;
+      padding: 8px 12px;
+      z-index: 20;
+      font-weight: 600;
+    }
+    .skip:focus { top: 12px; }
+    .env {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 70% 0%, rgba(24, 60, 132, .45), transparent 60%),
+        radial-gradient(ellipse 40% 30% at 10% 80%, rgba(205, 184, 115, .08), transparent 70%);
+      animation: envDrift 70s linear infinite;
+    }
+    .env::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+    @keyframes envDrift {
+      from { transform: translate3d(0,0,0); }
+      to { transform: translate3d(-2%, -1%, 0); }
+    }
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 .6rem;
+    }
+    h1, h2, .display {
+      font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin: 0;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      height: var(--header);
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      background: rgba(20, 28, 46, .72);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; width: min(1180px, calc(100% - 32px)); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 16px 5px 8px;
+      line-height: 0;
+    }
+    .brand img { height: 48px; width: auto; max-width: min(260px, 48vw); object-fit: contain; background: transparent; }
+    .nav-links { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .98rem; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.btn-gold,
+    .nav-links a.btn-gold:hover { color: #181818; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: transform .45s var(--ease), background .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease);
+    }
+    .btn-gold { background: var(--accent); color: #181818; }
+    .btn-gold:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-line { background: transparent; color: var(--text); border-color: var(--accent-muted); }
+    .btn-line:hover { border-color: var(--accent); }
+    .btn.is-wait { cursor: default; }
+    .menu-btn {
+      display: none;
+      margin-left: auto;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    main { position: relative; z-index: 1; }
+    .hero-pin { height: 400vh; position: relative; }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0e1830 0%, #183C84 42%, #1a2744 100%);
+    }
+    .skyline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .layer-far { transform: translate3d(0, calc(var(--p, 0) * -18px), 0); }
+    .layer-near { transform: translate3d(0, calc(var(--p, 0) * -36px), 0); }
+    .win { fill: #E4D09A; opacity: clamp(.4, calc(.4 + (var(--p, 0) - var(--t, 0)) * 4), 1); }
+    .arch-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: calc(1 - var(--p, 0));
+    }
+    .wave-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: calc(1 - min(1, var(--p, 0) * 1.15));
+    }
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particles i {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .35;
+      animation: float 9s var(--ease-soft) infinite;
+      animation-delay: var(--d, -2s);
+    }
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: .2; }
+      50% { transform: translate3d(8px, -18px, 0); opacity: .7; }
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 90% 80% at 22% 46%, rgba(7, 12, 24, .55) 0%, rgba(7, 12, 24, .22) 40%, rgba(7, 12, 24, 0) 68%);
+    }
+    .band, .static-copy {
+      position: relative;
+      z-index: 2;
+      width: min(640px, calc(100% - 48px));
+      margin-right: auto;
+      margin-left: 8vw;
+      text-shadow: var(--tshadow);
+    }
+    .band { position: absolute; left: 8vw; top: 28vh; width: min(640px, 46vw); }
+    .band::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: -22%;
+      right: -28%;
+      top: -34%;
+      bottom: -42%;
+      pointer-events: none;
+      background: radial-gradient(ellipse 62% 58% at 40% 46%, rgba(7, 12, 24, .8) 0%, rgba(7, 12, 24, .48) 36%, rgba(7, 12, 24, .16) 58%, rgba(7, 12, 24, 0) 74%);
+      filter: blur(8px);
+    }
+    .band + .band { opacity: 0; }
+    .band h1, .static-copy h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); max-width: 12ch; }
+    .sub {
+      margin: 14px 0 0;
+      max-width: 38ch;
+      color: var(--text);
+      font-size: 1.15rem;
+    }
+    .band-actions, .static-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .band .btn { text-shadow: none; }
+    .static-copy { display: none; padding-top: 18vh; }
+    .cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .75rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: calc(1 - var(--p, 0) * 3);
+    }
+    section { position: relative; z-index: 1; padding: 96px 0; scroll-margin-top: 96px; }
+    .section-head { max-width: 36rem; margin-bottom: 36px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.3rem); max-width: 16ch; }
+    .lede { color: var(--muted); max-width: 46ch; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .card {
+      background: var(--panel);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card .photo {
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(165deg, #2a62b8 0%, #183C84 42%, #102656 100%);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 999px;
+      padding: 14px 36px;
+      max-width: 92%;
+      overflow: hidden;
+    }
+    .card .photo .logo-pill img {
+      height: 120px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      background: transparent;
+      position: static;
+      transform: none;
+    }
+    .card .body { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 76px; }
+    .card img.logo { height: 72px; width: auto; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; align-self: flex-start; }
+    .card h3 { font-family: "Geist", ui-sans-serif, system-ui, sans-serif; font-size: 2rem; margin: 0; font-weight: 700; letter-spacing: -0.03em; }
+    .card p { margin: 0; color: var(--muted); }
+    .card .btn { align-self: flex-start; }
+    .card .domain-pill {
+      margin: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(205, 184, 115, .18);
+      color: #E8D7A0;
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1.4;
+    }
+    .hold-row { margin: 28px 0 8px; display: grid; gap: 10px; justify-items: start; }
+    .hold {
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .hold svg { width: min(520px, 100%); height: 46px; display: block; }
+    .hold-track { stroke: rgba(205, 184, 115, .25); }
+    .hold-draw { stroke: var(--accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--hold, 0)); }
+    .hold small { color: var(--muted); font-family: "IBM Plex Mono", monospace; letter-spacing: .06em; }
+    html.js .card .part { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    html.js .card.in .part { opacity: 1; transform: none; }
+    .card.in .part:nth-child(1) { transition-delay: .05s; }
+    .card.in .part:nth-child(2) { transition-delay: .12s; }
+    .card.in .part:nth-child(3) { transition-delay: .18s; }
+    .card.in .part:nth-child(4) { transition-delay: .24s; }
+    .card.in.settled .part { transition-delay: 0s !important; }
+    .card.awake { box-shadow: 0 0 0 1px var(--accent-muted), 0 20px 50px rgba(0,0,0,.25); }
+    .card.awake .photo { filter: saturate(1.05); }
+    .pillars { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: start; }
+    .pillar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+    .pillar-list li {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .pillar-list strong { font-family: "Geist", ui-sans-serif, system-ui, sans-serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; }
+    .pillar-list span { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 4px 18px;
+      border: 1px solid var(--line);
+    }
+    summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+    details p { margin: 0 0 14px; color: var(--muted); }
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      background: var(--panel);
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid var(--line);
+    }
+    .contact a { color: var(--accent); }
+    .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .note { font-size: .92rem; color: var(--muted); }
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px;
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .marks { display: flex; gap: 12px; align-items: center; }
+    .marks img { height: 46px; width: auto; background: #fff; border-radius: 999px; padding: 4px 12px; }
+    .fine { color: var(--muted); font-size: .92rem; max-width: 46ch; }
+    .marker { color: var(--accent); }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: var(--header);
+        left: 0; right: 0;
+        background: rgba(20, 28, 46, .96);
+        padding: 16px 20px 20px;
+        align-items: flex-start;
+      }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .cards, .pillars, .contact { grid-template-columns: 1fr; }
+      .band { width: min(640px, calc(100% - 40px)); left: 20px; }
+    }
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+    @media (max-width: 720px),
+      (orientation: portrait) and (max-width: 1024px),
+      (orientation: portrait) and (pointer: coarse),
+      (orientation: landscape) and (pointer: coarse) and (max-height: 560px),
+      (prefers-reduced-motion: reduce) {
+      .hero-pin { height: auto; }
+      .stage { position: relative; height: auto; min-height: 100vh; }
+      .band, .cue, .particles { display: none; }
+      .static-copy { display: block; }
+      .win { opacity: 1; }
+      .logo-pill { padding: 10px 16px; }
+      .card .photo .logo-pill img { height: 64px; }
+      .skyline { transform: none; }
+      .layer-far { opacity: .4; }
+      .layer-near { opacity: .48; }
+      .layer-far, .layer-near { transform: none; }
+      .scrim { background: linear-gradient(180deg, rgba(8, 14, 28, .35) 0%, rgba(8, 14, 28, .78) 28%, rgba(8, 14, 28, .82) 58%, rgba(8, 14, 28, .2) 100%); }
+      .arch-draw, .wave-draw { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .card .part { opacity: 1; transform: none; }
+      .card { box-shadow: 0 0 0 1px var(--accent-muted); }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/wow.css?v=wow4">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="env" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#main" aria-label="Grupo Empresarial SERUMA, inicio">
+        <img src="assets/logo-grupo.png" width="168" height="50" alt="Grupo Empresarial SERUMA, su aliado estratégico">
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="nav-links" id="menu" aria-label="Principal">
+        <a href="#empresas">Nuestras empresas</a>
+        <a href="#quienes">Quiénes somos</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-gold" href="https://wa.me/573246277103?text=Hola%2C%20quiero%20hablar%20con%20el%20Grupo%20Empresarial%20SERUMA.">Contáctanos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero" aria-label="Inicio">
+      <div class="hero-stage" id="heroStage" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <svg class="skyline sky-far" id="skyFar" viewBox="0 0 720 720" preserveAspectRatio="xMidYMax slice"></svg>
+        <svg class="skyline sky-mid" id="skyMid" viewBox="0 0 720 720" preserveAspectRatio="xMidYMax slice"></svg>
+        <svg class="skyline sky-near" id="skyNear" viewBox="0 0 720 720" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="dust" id="dust"></div>
+        <canvas class="hero-fx" id="heroFx"></canvas>
+        <svg class="silk-css" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+          <g class="silk-track">
+            <path class="silk-navy" d="M-240 108 C-40 48 160 168 360 108 S760 48 960 108 S1360 168 1560 108 S1960 48 2160 108"/>
+            <path class="silk-gold" d="M-240 128 C-20 78 180 178 380 128 S780 78 980 128 S1380 178 1580 128 S1980 78 2180 128"/>
+            <path class="silk-navy silk-navy-2" d="M-240 148 C20 108 220 188 420 148 S820 108 1020 148 S1420 188 1620 148 S2020 108 2220 148"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-copy">
+        <p class="kicker">Grupo Empresarial SERUMA</p>
+        <h1 class="hero-title">
+          <span class="hero-line"><span class="mask-word"><span>Su</span></span> <span class="mask-word"><span>aliado</span></span></span>
+          <span class="hero-line"><span class="mask-word"><span class="accent shine">estratégico.</span></span></span>
+        </h1>
+        <p class="sub hero-late">Un grupo, dos empresas, un mismo compromiso con el orden y la tranquilidad de tus espacios.</p>
+        <p class="rotoline hero-late" id="heroFlip"><span data-flip>Un grupo.</span></p>
+        <div class="band-actions hero-late">
+          <a class="btn btn-gold" href="https://seruma.grupoempresarialseruma.com/">Ingresar a SERUMA</a>
+          <a class="btn btn-line" href="https://redseguridadltda.com/">Ingresar a REDSEG</a>
+          <a class="btn btn-line" href="https://wa.me/573246277103?text=Hola%2C%20quiero%20hablar%20con%20el%20Grupo%20Empresarial%20SERUMA.">Contáctanos</a>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave-sep" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 18 C240 4 480 32 720 16 C960 2 1200 30 1440 14" fill="none" stroke="#CDB873" stroke-width="1.8"/>
+      <path d="M0 28 C240 14 480 42 720 26 C960 12 1200 40 1440 24" fill="none" stroke="#183C84" stroke-width="1.8"/>
+    </svg>
+    <section id="empresas">
+      <div class="tape" aria-hidden="true"><div class="tape-track" id="tapeTrack"><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span><span class="tape-item">SERUMA</span><span class="tape-dot">·</span><span class="tape-item is-fill">REDSEG</span><span class="tape-dot">·</span></div></div>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Nuestras empresas</p>
+          <h2 class="title-fx">Dos puertas. El mismo <em class="accent">grupo.</em></h2>
+          <p class="lede">Elige la empresa que necesitas.</p>
+        </div>
+        <div class="cards">
+          <article class="card from-left" id="card-seruma">
+            <div class="photo"><span class="logo-pill"><img src="assets/logo-grupo.png" alt="Logo de SERUMA"></span></div>
+            <div class="body">
+              <h3 class="part">SERUMA</h3>
+              <p class="part">Conserjería, portería, aseo y medios tecnológicos para conjuntos, empresas e instituciones.</p>
+              <div class="card-foot"><a class="btn btn-gold" href="https://seruma.grupoempresarialseruma.com/">Ingresar</a></div>
+            </div>
+          </article>
+          <article class="card from-right" id="card-redseg">
+            <div class="photo"><span class="logo-pill"><img src="assets/logo-redseg.jpg" alt="Escudo REDSEG, empresa de vigilancia"></span></div>
+            <div class="body">
+              <h3 class="part">REDSEG</h3>
+              <p class="part">Vigilancia fija y móvil, medios tecnológicos, escoltas y vigilancia canina.</p>
+              <div class="card-foot">
+                <a class="btn btn-gold" href="https://redseguridadltda.com/">Ingresar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave-sep" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 18 C240 4 480 32 720 16 C960 2 1200 30 1440 14" fill="none" stroke="#CDB873" stroke-width="1.8"/>
+      <path d="M0 28 C240 14 480 42 720 26 C960 12 1200 40 1440 24" fill="none" stroke="#183C84" stroke-width="1.8"/>
+    </svg>
+    <section id="quienes" class="tone-light">
+      <div class="wrap pillars">
+        <div>
+          <p class="kicker">Quiénes somos</p>
+          <h2 class="title-fx">Un grupo. Oficios <em class="accent">distintos.</em></h2>
+          <p class="light-copy" id="lightCopy">Dos empresas. Cada una en lo suyo.</p>
+          <p class="who-rest">Grupo Empresarial SERUMA S.A.S. reúne dos empresas. SERUMA acompaña el día a día de conjuntos, empresas e instituciones con conserjería, portería, aseo y medios tecnológicos. No porta armas. REDSEG presta vigilancia privada, con personal capacitado. Un mismo grupo. Oficios distintos.</p>
+        </div>
+        <ul class="pillar-list">
+          <li class="pillar-fx"><strong>Capacitación permanente</strong></li>
+          <li class="pillar-fx"><strong>Atención 24/7</strong></li>
+          <li class="pillar-fx"><strong>Supervisión con visita</strong></li>
+          <li><strong>Cobertura: <span class="marker">[CONFIRMAR]</span></strong></li>
+        </ul>
+      </div>
+      <div class="wrap" style="margin-top:48px">
+        <div class="faq">
+          <details>
+            <summary>¿El grupo es una empresa de vigilancia?</summary>
+            <p>No. La vigilancia privada está solo en REDSEG. SERUMA hace conserjería, portería, aseo y medios tecnológicos. No porta armas.</p>
+          </details>
+          <details>
+            <summary>¿A quién le escribo?</summary>
+            <p>Al grupo, por WhatsApp o por correo. Desde ahí te orientan a la empresa que corresponde.</p>
+          </details>
+          <details>
+            <summary>¿Dónde están?</summary>
+            <p>Cra 66a Nro 34-92, Oficina 202. Ciudad: <span class="marker">[CONFIRMAR]</span>.</p>
+          </details>
+          <details>
+            <summary>¿Cuántos años llevan y cuántos clientes tienen?</summary>
+            <p>Esas cifras se publican cuando el grupo las entregue.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave-sep" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 18 C240 4 480 32 720 16 C960 2 1200 30 1440 14" fill="none" stroke="#CDB873" stroke-width="1.8"/>
+      <path d="M0 28 C240 14 480 42 720 26 C960 12 1200 40 1440 24" fill="none" stroke="#183C84" stroke-width="1.8"/>
+    </svg>
+    <section id="contacto">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <p class="kicker">Contacto</p>
+            <h2 class="title-fx">Escríbenos <em class="accent">directo.</em></h2>
+            <p class="note">Escríbenos por WhatsApp o al correo y te respondemos pronto.</p>
+          </div>
+          <ul>
+            <li>Teléfono: <a href="tel:+573246277103">(+57) 324 627 71 03</a></li>
+            <li>WhatsApp: <a href="https://wa.me/573246277103?text=Hola%2C%20quiero%20hablar%20con%20el%20Grupo%20Empresarial%20SERUMA.">Escribir ahora</a></li>
+            <li>Correo: <a href="mailto:comercial@gruposeruma.com">comercial@gruposeruma.com</a></li>
+            <li>Dirección: Cra 66a Nro 34-92, Oficina 202. Ciudad: <span class="marker">[CONFIRMAR]</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div class="marks">
+        <img src="assets/logo-grupo.png" alt="Grupo Empresarial SERUMA">
+        <img src="assets/logo-grupo.png" alt="SERUMA">
+        <img src="assets/logo-redseg.jpg" alt="REDSEG">
+      </div>
+      <p class="fine">Grupo Empresarial SERUMA S.A.S. NIT: <span class="marker">[CONFIRMAR]</span>. grupoempresarialseruma.com · <a href="https://redseguridadltda.com/">redseguridadltda.com</a>. © 2026.</p>
+    </div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const nav = document.getElementById('nav');
+    const bands = [...document.querySelectorAll('.band')];
+    const GATES = [
+      '(max-width: 720px)',
+      '(orientation: portrait) and (max-width: 1024px)',
+      '(orientation: portrait) and (pointer: coarse)',
+      '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+      '(prefers-reduced-motion: reduce)'
+    ];
+    const MQLS = GATES.map(q => matchMedia(q));
+    function staticOn() { return MQLS.some(m => m.matches); }
+    function smoothstep(p, e0, e1) {
+      const t = Math.min(1, Math.max(0, (p - e0) / (e1 - e0)));
+      return t * t * (3 - 2 * t);
+    }
+    let rafId = null;
+    function paint() {
+      const pin = document.getElementById('hero');
+      const total = pin ? pin.offsetHeight - innerHeight : 0;
+      const scrolled = Math.min(Math.max(-pin.getBoundingClientRect().top, 0), Math.max(total, 0));
+      const p = staticOn() || total <= 0 ? 1 : scrolled / total;
+      root.style.setProperty('--p', p.toFixed(4));
+      nav.classList.toggle('scrolled', scrollY > 8);
+      rafId = null;
+    }
+    function onScroll() {
+      if (rafId === null) rafId = requestAnimationFrame(paint);
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    MQLS.forEach(m => m.addEventListener('change', onScroll));
+    paint();
+
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const cards = [...document.querySelectorAll('.card')];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        setTimeout(() => entry.target.classList.add('settled'), 900);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: .25 });
+    cards.forEach(c => io.observe(c));
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cards.forEach(c => c.classList.add('awake', 'in', 'settled'));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('paused', document.hidden);
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/hero-city.js?v=city17"></script>
+  <script src="assets/js/portal-motion.js?v=wow1"></script>
+</body>
+</html>
